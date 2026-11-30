@@ -59,7 +59,7 @@ final class GameScene: SKScene, SKPhysicsContactDelegate {
 
     override func didMove(to view: SKView) {
         backgroundColor = GameViewTheme.spriteKitBackground()
-        physicsWorld.gravity = CGVector(dx: 0, dy: -900)
+        physicsWorld.gravity = CGVector(dx: 0, dy: -9.8)
         physicsWorld.contactDelegate = self
 
         jumpHaptic.prepare()

@@ -7,16 +7,20 @@ final class PlayerNode: SKSpriteNode {
 
     init() {
         let initialTexture = PlayerNode.texture(forFrame: 0)
-        super.init(texture: initialTexture, color: .clear, size: CGSize(width: 88, height: 88))
+        super.init(texture: initialTexture, color: .clear, size: CGSize(width: 64, height: 64))
 
         name = "player"
         anchorPoint = CGPoint(x: 0.5, y: 0.5)
 
         physicsBody = SKPhysicsBody(
-            rectangleOf: CGSize(width: 70, height: 78),
-            center: CGPoint(x: 0, y: 6)
+            rectangleOf: CGSize(width: 48, height: 56),
+            center: CGPoint(x: 0, y: 2)
         )
-        physicsBody?.isDynamic = false
+        physicsBody?.isDynamic = true
+        physicsBody?.affectedByGravity = true
+        physicsBody?.mass = 1.0
+        physicsBody?.restitution = 0
+        physicsBody?.linearDamping = 0
         physicsBody?.allowsRotation = false
         physicsBody?.categoryBitMask = PhysicsCategory.player
         physicsBody?.collisionBitMask = PhysicsCategory.ground | PhysicsCategory.obstacle
