@@ -69,7 +69,7 @@ extension GameScene {
             obstacleY = CGFloat.random(in: 170...220)
         } else {
             obstacle = ObstacleNode()
-            obstacleY = 122
+            obstacleY = 98
         }
 
         obstacle.name = "obstacle"

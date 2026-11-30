@@ -15,12 +15,13 @@ final class ObstacleNode: SKSpriteNode {
         super.init(
             texture: frames[0],
             color: .clear,
-            size: CGSize(width: 100, height: 100)
+            size: CGSize(width: 72, height: 80)
         )
         name = "obstacle"
         zPosition = 1
+        anchorPoint = CGPoint(x: 0.5, y: 0.35)
 
-        physicsBody = SKPhysicsBody(rectangleOf: CGSize(width: 70, height: 100))
+        physicsBody = SKPhysicsBody(rectangleOf: CGSize(width: 52, height: 72), center: CGPoint(x: 0, y: -12))
         physicsBody?.isDynamic = false
         physicsBody?.categoryBitMask = PhysicsCategory.obstacle
         physicsBody?.collisionBitMask = PhysicsCategory.player
