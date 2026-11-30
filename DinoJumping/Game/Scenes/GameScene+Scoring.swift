@@ -36,7 +36,7 @@ extension GameScene {
         score = updatedScore
 
         // Increase game speed
-        if score >= 1000,
+        if score >= 300,
            gameSpeedMultiplier == 1 {
 
             gameSpeedMultiplier = 1.25
