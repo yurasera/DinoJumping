@@ -2,7 +2,7 @@ import SpriteKit
 
 final class ObstacleNode: SKSpriteNode {
     static func nextSpawnDelay() -> TimeInterval {
-        .random(in: 1.5...3.2)
+        .random(in: 0.8...1.8)
     }
 
     init() {
