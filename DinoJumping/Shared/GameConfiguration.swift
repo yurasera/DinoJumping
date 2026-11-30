@@ -6,7 +6,7 @@ struct GameConfiguration {
         let meteorSpawnChance: Double = 0.5
         let meteorMinimumScore = 200
         let meteorYRange: ClosedRange<CGFloat> = 170...220
-        let groundObstacleY: CGFloat = 98
+        let groundObstacleY: CGFloat = 94
         let travelDuration: TimeInterval = 3
     }
 
@@ -19,7 +19,7 @@ struct GameConfiguration {
     }
 
     struct SpeedSettings {
-        let initialMultiplier: CGFloat = 1
+        let initialMultiplier: CGFloat = 0.9
         let increaseAtScore = 300
         let increasedMultiplier: CGFloat = 1.25
     }
