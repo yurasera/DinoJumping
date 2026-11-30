@@ -29,8 +29,6 @@ extension GameScene {
         let jumpHeight: CGFloat = 105
         let jumpDuration: TimeInterval = 0.55
 
-        player.physicsBody?.isDynamic = false
-
         let jump = SKAction.customAction(
             withDuration: jumpDuration
         ) { node, elapsedTime in
@@ -47,8 +45,6 @@ extension GameScene {
 
         let resumePhysics = SKAction.run { [weak self] in
             self?.player.position.y = groundY
-            self?.player.physicsBody?.isDynamic = true
-
             self?.landingHaptic.impactOccurred()
             self?.landingHaptic.prepare()
         }

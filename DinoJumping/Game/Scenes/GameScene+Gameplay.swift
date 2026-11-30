@@ -59,7 +59,7 @@ extension GameScene {
     func spawnObstacle() {
         guard gameState == .playing else { return }
 
-        let isMeteor = Bool.random()
+        let isMeteor = score >= 200 && Bool.random()
 
         let obstacle: SKNode
         let obstacleY: CGFloat
