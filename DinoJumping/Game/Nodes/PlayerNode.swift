@@ -14,7 +14,7 @@ final class PlayerNode: SKSpriteNode {
 
         physicsBody = SKPhysicsBody(
             rectangleOf: CGSize(width: 48, height: 56),
-            center: CGPoint(x: 0, y: 2)
+            center: CGPoint(x: 0, y: 6)
         )
         physicsBody?.isDynamic = true
         physicsBody?.affectedByGravity = true
