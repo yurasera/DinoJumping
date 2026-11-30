@@ -1,0 +1,80 @@
+import SpriteKit
+final class GameScene: SKScene, SKPhysicsContactDelegate {
+
+    // MARK: - Nodes
+
+    let player = PlayerNode()
+    var ground: GroundNode?
+    var sun: SKShapeNode?
+    var moon: SKShapeNode?
+    var clouds: [CloudNode] = []
+
+    // MARK: - Game State
+
+    var gameState: GameState = .ready
+    var onGameStateChange: ((GameState) -> Void)?
+    var onScoreChange: ((Int, Int) -> Void)?
+
+    // MARK: - Physics
+
+    var canJump = true
+    let jumpHaptic = UIImpactFeedbackGenerator(style: .medium)
+    let landingHaptic = UIImpactFeedbackGenerator(style: .light)
+    var groundContactCount = 0
+
+    // MARK: - Score
+
+    var gameStartTime: TimeInterval?
+    var score = 0
+    var highScore = UserDefaults.standard.integer(
+        forKey: "DinoJumping.highScore"
+    )
+
+    // MARK: - Game Difficulty
+
+    var gameSpeedMultiplier: CGFloat = 1
+
+    // MARK: - Ground Gap
+
+    var nextGroundGapScore = 200
+    var isWaitingToCreateGroundGap = false
+
+    let groundGapClearance: CGFloat = 560
+    let obstacleAfterGapClearance: CGFloat = 840
+    let groundGapExitPadding: CGFloat = 64
+    let groundGapScoreInterval = 60
+
+    // MARK: - Initialization
+
+    override init(size: CGSize) {
+        super.init(size: size)
+        scaleMode = .aspectFill
+    }
+
+    required init?(coder aDecoder: NSCoder) {
+        super.init(coder: aDecoder)
+    }
+
+    // MARK: - Scene Setup
+
+    override func didMove(to view: SKView) {
+        backgroundColor = GameViewTheme.spriteKitBackground()
+        physicsWorld.gravity = CGVector(dx: 0, dy: -900)
+        physicsWorld.contactDelegate = self
+
+        jumpHaptic.prepare()
+        landingHaptic.prepare()
+
+        addMoon()
+        addSun()
+        addClouds()
+        addGround()
+        addPlayer()
+    }
+
+    // MARK: - Update
+
+    override func update(_ currentTime: TimeInterval) {
+        updateScore(currentTime: currentTime)
+    }
+}

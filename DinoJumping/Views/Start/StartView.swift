@@ -24,10 +24,13 @@ struct StartView: View {
                 )
                 .ignoresSafeArea()
             HStack {
-                // Dino Illustration
-                DinoAnimationView()
-                    .frame(width: 150, height: 150)
-                    .padding(.trailing, 28)
+                VStack{
+                    // Dino Illustration
+                    DinoAnimationView()
+                        .frame(width: 150, height: 150)
+                        .padding(.trailing, 28)
+                        .allowsHitTesting(false)
+                }
                 VStack(spacing: 28) {
                     Spacer()
                     // Game Title
@@ -59,9 +62,11 @@ struct StartView: View {
                             .foregroundStyle(.black)
                     }
                     .foregroundStyle(.white)
-                    
                     // Play Button
-                    Button(action: startGame) {
+                    Button {
+                        print("PLAY GAME DIKLIK")
+                        startGame()
+                    } label: {
                         HStack(spacing: 10) {
                             Image(systemName: "play.fill")
                             
@@ -76,9 +81,8 @@ struct StartView: View {
                             Color.orange,
                             in: RoundedRectangle(cornerRadius: 16)
                         )
+                        .contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain)
-                    
                     Text("Tap to jump · Avoid obstacles")
                         .font(.caption)
                         .foregroundStyle(.black.opacity(0.7))
