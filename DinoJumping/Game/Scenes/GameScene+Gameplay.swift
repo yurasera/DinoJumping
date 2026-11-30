@@ -59,13 +59,13 @@ extension GameScene {
     func spawnObstacle() {
         guard gameState == .playing else { return }
 
-        let isFireball = Bool.random()
+        let isMeteor = Bool.random()
 
         let obstacle: SKNode
         let obstacleY: CGFloat
 
-        if isFireball {
-            obstacle = FireballNode()
+        if isMeteor {
+            obstacle = MeteorNode()
             obstacleY = CGFloat.random(in: 170...220)
         } else {
             obstacle = ObstacleNode()
