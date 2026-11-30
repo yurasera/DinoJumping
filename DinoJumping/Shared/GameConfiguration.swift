@@ -2,7 +2,9 @@ import Foundation
 
 struct GameConfiguration {
     struct ObstacleSettings {
+        let initialSpawnDelay: ClosedRange<TimeInterval> = 1.4...2.8
         let spawnDelayRange: ClosedRange<TimeInterval> = 0.9...1.8
+        let spawnDelayIncreaseAtScore = 100
         let meteorSpawnChance: Double = 0.5
         let meteorMinimumScore = 200
         let meteorYRange: ClosedRange<CGFloat> = 170...220

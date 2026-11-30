@@ -20,11 +20,16 @@ extension GameScene {
     }
 
     func scheduleNextObstacle() {
-        let wait = SKAction.wait(
-            forDuration: TimeInterval.random(
+        let spawnDelay = score < configuration.obstacles.spawnDelayIncreaseAtScore
+            ? TimeInterval.random(
+                in: configuration.obstacles.initialSpawnDelay
+            )
+            : TimeInterval.random(
                 in: configuration.obstacles.spawnDelayRange
             )
-        )
+
+        let wait = SKAction.wait(forDuration: spawnDelay)
+
 
         let schedule = SKAction.run { [weak self] in
             guard let self,
