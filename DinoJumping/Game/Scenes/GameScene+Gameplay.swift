@@ -161,7 +161,7 @@ extension GameScene {
         score = 0
         gameStartTime = nil
         gameSpeedMultiplier = 1
-        nextGroundGapScore = 200
+        nextGroundGapScore = 100
         isWaitingToCreateGroundGap = false
         groundContactCount = 0
 

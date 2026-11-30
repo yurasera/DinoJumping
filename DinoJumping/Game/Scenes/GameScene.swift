@@ -36,13 +36,13 @@ final class GameScene: SKScene, SKPhysicsContactDelegate {
 
     // MARK: - Ground Gap
 
-    var nextGroundGapScore = 200
+    var nextGroundGapScore = 100
     var isWaitingToCreateGroundGap = false
 
     let groundGapClearance: CGFloat = 560
-    let obstacleAfterGapClearance: CGFloat = 840
+    let obstacleAfterGapClearance: CGFloat = 440
     let groundGapExitPadding: CGFloat = 64
-    let groundGapScoreInterval = 60
+    let groundGapScoreInterval = 20
 
     // MARK: - Initialization
 
