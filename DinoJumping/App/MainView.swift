@@ -36,34 +36,9 @@ struct MainView: View {
                     }
                 )
             } else {
-                VStack(alignment: .leading) {
-                    HStack(alignment: .top) {
-                        Button {
-                            backToStart()
-                        } label: {
-                            HStack {
-                                Image(systemName: "house.fill")
-                            }
-                            .font(.caption.bold())
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, 16)
-                            .padding(.vertical, 6)
-                            .background(
-                                Color.black.opacity(0.5),
-                                in: RoundedRectangle(cornerRadius: 12)
-                            )
-                        }
-                        
-                        ScoreBoard(score: score, highScore: highScore)
-                    }
-                    
-                    Spacer()
-                    
-                    if gameState == .playing {
-                        JumpButton {
-                            gameScene.jump()
-                        }
-                    } else if gameState == .gameOver {
+                ZStack {
+                    // GAME OVER OVERLAY
+                    if gameState == .gameOver {
                         GameOverlay(
                             score: score,
                             highScore: highScore,
@@ -71,9 +46,45 @@ struct MainView: View {
                                 gameScene.restartGame()
                             }
                         )
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .zIndex(1)
                     }
+
+                    // GAME UI
+                    VStack {
+                        HStack(alignment: .top) {
+                            Button {
+                                backToStart()
+                            } label: {
+                                Image(systemName: "house.fill")
+                                    .font(.caption.bold())
+                                    .foregroundStyle(.white)
+                                    .padding(.horizontal, 16)
+                                    .padding(.vertical, 6)
+                                    .background(
+                                        Color.black.opacity(0.5),
+                                        in: RoundedRectangle(cornerRadius: 12)
+                                    )
+                            }
+
+                            ScoreBoard(
+                                score: score,
+                                highScore: highScore
+                            )
+                        }
+
+                        Spacer()
+
+                        if gameState == .playing {
+                            JumpButton {
+                                gameScene.jump()
+                            }
+                        }
+                    }
+                    .padding(24)
+                    .zIndex(0)
                 }
-                .padding(24)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             
         }
