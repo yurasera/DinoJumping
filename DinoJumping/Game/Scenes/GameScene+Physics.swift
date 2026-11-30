@@ -26,16 +26,17 @@ extension GameScene {
         jumpHaptic.prepare()
 
         let groundY = player.position.y
-        let jumpHeight: CGFloat = 150
+        let jumpHeight: CGFloat = 105
+        let jumpDuration: TimeInterval = 0.55
 
         player.physicsBody?.isDynamic = false
 
         let jump = SKAction.customAction(
-            withDuration: 0.9
+            withDuration: jumpDuration
         ) { node, elapsedTime in
 
             let progress = min(
-                max(elapsedTime / 0.9, 0),
+                max(elapsedTime / jumpDuration, 0),
                 1
             )
 
