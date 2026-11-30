@@ -1,10 +1,6 @@
 import SpriteKit
 
 final class ObstacleNode: SKSpriteNode {
-    static func nextSpawnDelay() -> TimeInterval {
-        .random(in: 0.8...1.8)
-    }
-
     init() {
         let frameNames = Bool.random()
             ? ["sawit", "sawit2"]
@@ -21,7 +17,7 @@ final class ObstacleNode: SKSpriteNode {
         zPosition = 1
         anchorPoint = CGPoint(x: 0.5, y: 0.35)
 
-        physicsBody = SKPhysicsBody(rectangleOf: CGSize(width: 52, height: 72), center: CGPoint(x: 0, y: -12))
+        physicsBody = SKPhysicsBody(rectangleOf: CGSize(width: 42, height: 58), center: CGPoint(x: 0, y: -10))
         physicsBody?.isDynamic = false
         physicsBody?.categoryBitMask = PhysicsCategory.obstacle
         physicsBody?.collisionBitMask = PhysicsCategory.player

@@ -1,0 +1,30 @@
+import Foundation
+
+struct GameConfiguration {
+    struct ObstacleSettings {
+        let spawnDelayRange: ClosedRange<TimeInterval> = 0.9...1.8
+        let meteorSpawnChance: Double = 0.5
+        let meteorMinimumScore = 200
+        let meteorYRange: ClosedRange<CGFloat> = 170...220
+        let groundObstacleY: CGFloat = 98
+        let travelDuration: TimeInterval = 3
+    }
+
+    struct GroundGapSettings {
+        let firstGapScore = 100
+        let scoreInterval = 20
+        let obstacleClearance: CGFloat = 560
+        let obstacleAfterGapClearance: CGFloat = 440
+        let exitPadding: CGFloat = 64
+    }
+
+    struct SpeedSettings {
+        let initialMultiplier: CGFloat = 1
+        let increaseAtScore = 300
+        let increasedMultiplier: CGFloat = 1.25
+    }
+
+    let obstacles = ObstacleSettings()
+    let groundGaps = GroundGapSettings()
+    let speed = SpeedSettings()
+}

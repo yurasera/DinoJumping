@@ -21,7 +21,9 @@ extension GameScene {
 
     func scheduleNextObstacle() {
         let wait = SKAction.wait(
-            forDuration: ObstacleNode.nextSpawnDelay()
+            forDuration: TimeInterval.random(
+                in: configuration.obstacles.spawnDelayRange
+            )
         )
 
         let schedule = SKAction.run { [weak self] in
@@ -59,17 +61,18 @@ extension GameScene {
     func spawnObstacle() {
         guard gameState == .playing else { return }
 
-        let isMeteor = score >= 200 && Bool.random()
+        let isMeteor = score >= configuration.obstacles.meteorMinimumScore
+            && Double.random(in: 0...1) < configuration.obstacles.meteorSpawnChance
 
         let obstacle: SKNode
         let obstacleY: CGFloat
 
         if isMeteor {
             obstacle = MeteorNode()
-            obstacleY = CGFloat.random(in: 170...220)
+            obstacleY = CGFloat.random(in: configuration.obstacles.meteorYRange)
         } else {
             obstacle = ObstacleNode()
-            obstacleY = 98
+            obstacleY = configuration.obstacles.groundObstacleY
         }
 
         obstacle.name = "obstacle"
@@ -83,7 +86,8 @@ extension GameScene {
         obstacle.run(.sequence([
             .moveTo(
                 x: -80,
-                duration: 3 / gameSpeedMultiplier
+                duration: configuration.obstacles.travelDuration
+                    / gameSpeedMultiplier
             ),
             .removeFromParent()
         ]))
@@ -97,7 +101,8 @@ extension GameScene {
         var hasObstacleTooClose = false
 
         enumerateChildNodes(withName: "obstacle") { node, _ in
-            if node.position.x > self.size.width - self.groundGapClearance {
+            if node.position.x > self.size.width
+                - self.configuration.groundGaps.obstacleClearance {
                 hasObstacleTooClose = true
             }
         }
@@ -106,7 +111,7 @@ extension GameScene {
 
         ground?.createGapAtRightEdge(sceneWidth: size.width)
 
-        nextGroundGapScore = score + groundGapScoreInterval
+        nextGroundGapScore = score + configuration.groundGaps.scoreInterval
         isWaitingToCreateGroundGap = false
 
         let scrollSpeed = (size.width + 100) / 3
@@ -114,13 +119,15 @@ extension GameScene {
 
         restoreGroundGap(
             after: TimeInterval(
-                (size.width + groundGapExitPadding) / scrollSpeed
+                (size.width + configuration.groundGaps.exitPadding)
+                / scrollSpeed
             )
         )
 
         resumeObstacleSpawning(
             after: TimeInterval(
-                obstacleAfterGapClearance / scrollSpeed
+                configuration.groundGaps.obstacleAfterGapClearance
+                    / scrollSpeed
             )
         )
     }
@@ -160,8 +167,8 @@ extension GameScene {
 
         score = 0
         gameStartTime = nil
-        gameSpeedMultiplier = 1
-        nextGroundGapScore = 100
+        gameSpeedMultiplier = configuration.speed.initialMultiplier
+        nextGroundGapScore = configuration.groundGaps.firstGapScore
         isWaitingToCreateGroundGap = false
         groundContactCount = 0
 

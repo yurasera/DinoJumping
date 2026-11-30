@@ -30,19 +30,17 @@ final class GameScene: SKScene, SKPhysicsContactDelegate {
         forKey: "DinoJumping.highScore"
     )
 
-    // MARK: - Game Difficulty
+    // MARK: - Gameplay Configuration
 
-    var gameSpeedMultiplier: CGFloat = 1
+    let configuration = GameConfiguration()
+    var gameSpeedMultiplier: CGFloat = GameConfiguration()
+        .speed.initialMultiplier
 
-    // MARK: - Ground Gap
+    // MARK: - Ground Gap State
 
-    var nextGroundGapScore = 100
+    var nextGroundGapScore: Int = GameConfiguration()
+        .groundGaps.firstGapScore
     var isWaitingToCreateGroundGap = false
-
-    let groundGapClearance: CGFloat = 560
-    let obstacleAfterGapClearance: CGFloat = 440
-    let groundGapExitPadding: CGFloat = 64
-    let groundGapScoreInterval = 20
 
     // MARK: - Initialization
 

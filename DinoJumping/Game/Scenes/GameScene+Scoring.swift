@@ -36,10 +36,10 @@ extension GameScene {
         score = updatedScore
 
         // Increase game speed
-        if score >= 300,
-           gameSpeedMultiplier == 1 {
+        if score >= configuration.speed.increaseAtScore,
+           gameSpeedMultiplier == configuration.speed.initialMultiplier {
 
-            gameSpeedMultiplier = 1.25
+            gameSpeedMultiplier = configuration.speed.increasedMultiplier
 
             player.startRunningAnimation(
                 speedMultiplier: gameSpeedMultiplier
