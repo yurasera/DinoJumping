@@ -7,6 +7,7 @@
 
 
 import SwiftUI
+import AVFoundation
 
 struct CloudNodeView: View {
     let assetName: String
@@ -23,6 +24,7 @@ struct CloudNodeView: View {
 struct StartView: View {
     let highScore: Int
     let startGame: () -> Void
+    @State private var audioPlayer: AVAudioPlayer?
 
     var body: some View {
         ZStack {
@@ -111,6 +113,33 @@ struct StartView: View {
                 }
                 .padding(24)
             }
+        }
+        .onAppear {
+            playBackgroundMusic()
+        }
+        .onDisappear {
+            audioPlayer?.stop()
+        }
+    }
+
+    private func playBackgroundMusic() {
+        guard let url = Bundle.main.url(
+            forResource: "jurassic01",
+            withExtension: "mp3"
+        ) else { return }
+
+        do {
+            audioPlayer?.stop()
+            audioPlayer = try AVAudioPlayer(contentsOf: url)
+            audioPlayer?.numberOfLoops = -1
+
+            // Starting playback can activate AVAudioSession. Keep that work
+            // off the main thread so it cannot block the UI.
+            DispatchQueue.global(qos: .userInitiated).async {
+                audioPlayer?.play()
+            }
+        } catch {
+            audioPlayer = nil
         }
     }
 }
