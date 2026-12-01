@@ -48,14 +48,11 @@ struct GameOverlay: View {
                     .buttonStyle(.plain)
                     
                     Button(action: restartGame) {
-                        Image(systemName: "arrow.clockwise")
-                            .font(.title2.weight(.bold))
-                            .padding(14)
-                            .foregroundStyle(.black)
-                            .background(.white)
-                            .clipShape(Circle())
+                        Image("Restart")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 80, height: 60)
                     }
-                    .buttonStyle(.plain)
                 }
             }
             .foregroundStyle(.white)
