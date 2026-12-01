@@ -30,4 +30,5 @@ struct GameConfiguration {
     let obstacles = ObstacleSettings()
     let groundGaps = GroundGapSettings()
     let speed = SpeedSettings()
+    let mountainAppearanceScore = 100
 }

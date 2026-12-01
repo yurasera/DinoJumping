@@ -35,6 +35,12 @@ extension GameScene {
 
         score = updatedScore
 
+        if score >= configuration.mountainAppearanceScore,
+           mountain?.isHidden == true {
+            mountain?.isHidden = false
+            showMountain()
+        }
+
         // Increase game speed
         if score >= configuration.speed.increaseAtScore,
            gameSpeedMultiplier == configuration.speed.initialMultiplier {
