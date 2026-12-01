@@ -40,12 +40,10 @@ struct GameOverlay: View {
                     Button {
                         backToStart()
                     } label: {
-                        Image(systemName: "house.fill")
-                            .font(.title2.weight(.bold))
-                            .padding(14)
-                            .foregroundStyle(.black)
-                            .background(.white)
-                            .clipShape(Circle())
+                        Image("Home")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 80, height: 60)
                     }
                     .buttonStyle(.plain)
                     

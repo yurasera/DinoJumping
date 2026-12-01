@@ -59,15 +59,10 @@ struct MainView: View {
                             Button {
                                 backToStart()
                             } label: {
-                                Image(systemName: "house.fill")
-                                    .font(.caption.bold())
-                                    .foregroundStyle(.white)
-                                    .padding(.horizontal, 16)
-                                    .padding(.vertical, 6)
-                                    .background(
-                                        Color.black.opacity(0.5),
-                                        in: RoundedRectangle(cornerRadius: 12)
-                                    )
+                                Image("Home")
+                                    .resizable()
+                                    .scaledToFit()
+                                    .frame(width: 30)
                             }
 
                             ScoreBoard(
