@@ -58,6 +58,7 @@ struct MainView: View {
                     VStack {
                         HStack(alignment: .top) {
                             Button {
+                                playClickSound()
                                 backToStart()
                             } label: {
                                 Image("Home")
@@ -75,6 +76,7 @@ struct MainView: View {
 
                             if gameState == .playing || gameState == .paused {
                                 Button {
+                                    playClickSound()
                                     gameScene.togglePause()
                                 } label: {
                                     if (gameState == .paused){
@@ -207,6 +209,15 @@ struct MainView: View {
 
         gameScene = newScene
         appScreen = .start
+    }
+    
+    private func playClickSound() {
+        gameScene.run(
+            SKAction.playSoundFileNamed(
+                "Click.mp3",
+                waitForCompletion: false
+            )
+        )
     }
     
 }
