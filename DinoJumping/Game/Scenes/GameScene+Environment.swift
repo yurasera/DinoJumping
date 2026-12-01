@@ -113,7 +113,9 @@ extension GameScene {
             + CGFloat(time.minute ?? 0) / 60
             + CGFloat(time.second ?? 0) / 3_600
 
-        let daylightProgress = min(max((hour - 6) / 6, 0), 1)
+        // Matahari bergerak dari pukul 06.00 sampai 18.00.
+        // Dengan rentang 12 jam, titik tertinggi berada sekitar tengah hari.
+        let daylightProgress = min(max((hour - 6) / 12, 0), 1)
 
         sun?.position = CGPoint(
             x: size.width * (0.1 + 0.8 * daylightProgress),
