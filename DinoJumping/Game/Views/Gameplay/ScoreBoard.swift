@@ -13,8 +13,8 @@ struct ScoreBoard: View {
     var body: some View {
         VStack {
             HStack {
-                scoreLabel(title: "SKOR: ", value: score)
-                scoreLabel(title: "TERTINGGI: ", value: highScore)
+                scoreLabel(title: "SCORE: ", value: score)
+                scoreLabel(title: "HIGHSCORE: ", value: highScore)
                 Spacer()
             }
             .padding(.horizontal, 24)

@@ -312,6 +312,17 @@ Obstacle bergerak dari sisi kanan ke kiri dan dihapus setelah keluar dari scene.
 
 ## UI
 
+### `Game/Views/Start/StartView.swift`
+
+`StartView` menampilkan layar awal permainan dan menggunakan `CloudNodeView` sebagai dekorasi awan di latar.
+
+`CloudNodeView` adalah view SwiftUI sederhana yang menerima nama asset cloud, menampilkannya dengan ukuran tetap, lalu ditempatkan di `StartView`.
+
+```swift
+CloudNodeView(assetName: "Clouds_01")
+    .position(x: 120, y: 100)
+```
+
 ### `UI/GameOverlay.swift`
 
 Overlay SwiftUI yang ditampilkan ketika game belum aktif.

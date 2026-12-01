@@ -8,6 +8,18 @@
 
 import SwiftUI
 
+struct CloudNodeView: View {
+    let assetName: String
+
+    var body: some View {
+        Image(assetName)
+            .resizable()
+            .scaledToFit()
+            .frame(width: 220)
+            .opacity(0.55)
+    }
+}
+
 struct StartView: View {
     let highScore: Int
     let startGame: () -> Void
@@ -23,15 +35,22 @@ struct StartView: View {
                     endPoint: .bottom
                 )
                 .ignoresSafeArea()
+
+            CloudNodeView(assetName: "Clouds_01")
+                .position(x: 120, y: 100)
+
             HStack {
                 VStack{
                     // Dino Illustration
-                    DinoAnimationView()
-                        .frame(width: 150, height: 150)
-                        .padding(.trailing, 28)
-                        .allowsHitTesting(false)
+//                    DinoAnimationView()
+//                        .frame(width: 150, height: 150)
+//                        .padding(.trailing, 28)
+//                        .allowsHitTesting(false)
+                    Image("StartView")
+                        .resizable()
+                        .scaledToFit()
                 }
-                VStack(spacing: 28) {
+                VStack(spacing: 20) {
                     Spacer()
                     // Game Title
                     VStack(spacing: 8) {
@@ -64,11 +83,12 @@ struct StartView: View {
                     .foregroundStyle(.white)
                     // Play Button
                     Button {
-                        print("PLAY GAME DIKLIK")
                         startGame()
                     } label: {
-                        HStack(spacing: 10) {
-                            Image(systemName: "play.fill")
+                        HStack(spacing: 6) {
+                            Image("Play")
+                                .resizable()
+                                .scaledToFit()
                             
                             Text("PLAY GAME")
                                 .fontWeight(.black)
