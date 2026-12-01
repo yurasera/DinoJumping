@@ -177,12 +177,12 @@ extension GameScene {
         isWaitingToCreateGroundGap = false
         groundContactCount = 0
 
-//        run(
-//            SKAction.playSoundFileNamed(
-//                "Click.mp3",
-//                waitForCompletion: false
-//            )
-//        )
+        run(
+            SKAction.playSoundFileNamed(
+                "Click.mp3",
+                waitForCompletion: false
+            )
+        )
         
         publishScore()
 

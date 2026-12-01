@@ -25,11 +25,11 @@ extension GameScene {
         jumpHaptic.impactOccurred()
         jumpHaptic.prepare()
         
-//        let jumpSound = SKAction.playSoundFileNamed(
-//            "Jump.mp3",
-//            waitForCompletion: false
-//        )
-//        run(jumpSound)
+        let jumpSound = SKAction.playSoundFileNamed(
+            "Jump.mp3",
+            waitForCompletion: false
+        )
+        run(jumpSound)
 
         let groundY = player.position.y
         let jumpHeight: CGFloat = 105
@@ -76,11 +76,11 @@ extension GameScene {
         setMeteorCollisionsEnabled(false)
         player.startRollingAnimation()
         
-//        let rollSound = SKAction.playSoundFileNamed(
-//            "Roll.mp3",
-//            waitForCompletion: false
-//        )
-//        run(rollSound)
+        let rollSound = SKAction.playSoundFileNamed(
+            "Roll.mp3",
+            waitForCompletion: false
+        )
+        run(rollSound)
 
         let rollAnimation = SKAction.scaleY(
             to: originalYScale * 0.75,
@@ -216,12 +216,12 @@ extension GameScene {
     func showGameOver() {
         guard gameState == .playing else { return }
 
-//        let gameOverSound = SKAction.playSoundFileNamed(
-//            "GameOver.mp3",
-//            waitForCompletion: false
-//        )
-//        run(gameOverSound)
-//        
+        let gameOverSound = SKAction.playSoundFileNamed(
+            "GameOver.mp3",
+            waitForCompletion: false
+        )
+        run(gameOverSound)
+     
         gameState = .gameOver
         onGameStateChange?(.gameOver)
 
