@@ -18,6 +18,7 @@ struct MainView: View {
             
             
             SpriteView(scene: gameScene)
+                .id(ObjectIdentifier(gameScene))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .accessibilityLabel("Permainan Dino Jumping")
                 .allowsHitTesting(appScreen == .game)
@@ -188,23 +189,24 @@ struct MainView: View {
     }
 
     func backToStart() {
-        gameScene.removeAllActions()
-        gameScene.removeAllChildren()
-        
         gameState = .ready
         score = 0
-        appScreen = .start
-        
-        gameScene = GameScene(size: CGSize(width: 900, height: 500))
-        
-        gameScene.onGameStateChange = { newState in
+
+        let newScene = GameScene(
+            size: CGSize(width: 900, height: 500)
+        )
+
+        newScene.onGameStateChange = { newState in
             gameState = newState
         }
-        
-        gameScene.onScoreChange = { newScore, newHighScore in
+
+        newScene.onScoreChange = { newScore, newHighScore in
             score = newScore
             highScore = newHighScore
         }
+
+        gameScene = newScene
+        appScreen = .start
     }
     
 }
