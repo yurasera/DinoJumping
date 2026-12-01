@@ -71,6 +71,40 @@ struct MainView: View {
                                 score: score,
                                 highScore: highScore
                             )
+
+                            Spacer()
+
+                            if gameState == .playing || gameState == .paused {
+                                Button {
+                                    gameScene.togglePause()
+                                } label: {
+                                    Image(
+                                        systemName: gameState == .paused
+                                            ? "play.fill"
+                                            : "pause.fill"
+                                    )
+                                    .font(.headline.bold())
+                                    .foregroundStyle(.white)
+                                    .frame(width: 44, height: 44)
+                                    .background(
+                                        Color.black.opacity(0.5),
+                                        in: Circle()
+                                    )
+                                    .overlay {
+                                        Circle()
+                                            .stroke(
+                                                .white.opacity(0.55),
+                                                lineWidth: 1
+                                            )
+                                    }
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(
+                                    gameState == .paused
+                                        ? "Lanjutkan permainan"
+                                        : "Jeda permainan"
+                                )
+                            }
                         }
 
                         Spacer()

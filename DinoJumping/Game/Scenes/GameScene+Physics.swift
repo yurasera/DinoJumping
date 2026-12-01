@@ -118,6 +118,25 @@ extension GameScene {
         )
     }
 
+    // MARK: - Pause
+
+    func togglePause() {
+        switch gameState {
+        case .playing:
+            gameState = .paused
+            onGameStateChange?(.paused)
+            isPaused = true
+
+        case .paused:
+            isPaused = false
+            gameState = .playing
+            onGameStateChange?(.playing)
+
+        default:
+            break
+        }
+    }
+
     // MARK: - Collision Begins
 
     func didBegin(_ contact: SKPhysicsContact) {
