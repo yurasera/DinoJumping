@@ -46,6 +46,8 @@ final class PlayerNode: SKSpriteNode {
     }
 
     func startRunningAnimation(speedMultiplier: CGFloat = 1) {
+        removeAction(forKey: "rolling")
+
         let frames = (0..<Self.frameCount).map { Self.texture(forFrame: $0) }
         let animation = SKAction.animate(
             with: frames,
@@ -54,5 +56,22 @@ final class PlayerNode: SKSpriteNode {
             restore: false
         )
         run(.repeatForever(animation), withKey: "running")
+    }
+
+    func startRollingAnimation() {
+        removeAction(forKey: "running")
+
+        let frames = (1...6).map {
+            SKTexture(imageNamed: "DinoRoll\($0)")
+        }
+        frames.forEach { $0.filteringMode = .nearest }
+
+        let animation = SKAction.animate(
+            with: frames,
+            timePerFrame: 0.06,
+            resize: false,
+            restore: false
+        )
+        run(.repeatForever(animation), withKey: "rolling")
     }
 }

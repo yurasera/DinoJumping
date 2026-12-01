@@ -67,20 +67,30 @@ extension GameScene {
         }
 
         let originalYScale = player.yScale
-        let rollAnimation = SKAction.group([
-            .scaleY(to: originalYScale * 0.55, duration: 0.12),
-            .rotate(byAngle: .pi * 2, duration: 0.36)
-        ])
-        let restore = SKAction.group([
-            .scaleY(to: originalYScale, duration: 0.12),
-            .rotate(byAngle: -.pi * 2, duration: 0.12)
-        ])
+        player.startRollingAnimation()
+
+        let rollAnimation = SKAction.scaleY(
+            to: originalYScale * 0.75,
+            duration: 0.12
+        )
+        let restore = SKAction.scaleY(
+            to: originalYScale,
+            duration: 0.12
+        )
+        let resumeRunning = SKAction.run { [weak self] in
+            guard let self else { return }
+
+            player.startRunningAnimation(
+                speedMultiplier: gameSpeedMultiplier
+            )
+        }
 
         player.run(
             .sequence([
                 rollAnimation,
-                .wait(forDuration: 0.12),
-                restore
+                .wait(forDuration: 0.44),
+                restore,
+                resumeRunning
             ]),
             withKey: "roll"
         )
@@ -197,6 +207,7 @@ extension GameScene {
         }
 
         player.removeAction(forKey: "running")
+        player.removeAction(forKey: "rolling")
         player.removeAction(forKey: "jump")
 
         player.physicsBody?.isDynamic = false
