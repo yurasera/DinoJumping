@@ -44,6 +44,9 @@ struct MainView: View {
                             highScore: highScore,
                             restartGame: {
                                 gameScene.restartGame()
+                            },
+                            backToStart: {
+                                backToStart()
                             }
                         )
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -148,7 +151,7 @@ struct MainView: View {
                                     Image(systemName: "arrow.up")
                                         .font(.largeTitle.bold())
                                         .foregroundStyle(.white)
-                                        .frame(width: 100, height: 100)
+                                        .frame(width: 80, height: 80)
                                         .background(.orange, in: Circle())
                                         .overlay {
                                             Circle().stroke(.white.opacity(0.8), lineWidth: 3)
@@ -205,7 +208,7 @@ struct MainView: View {
         .accessibilityLabel(title)
     }
 
-    private func backToStart() {
+    func backToStart() {
         gameScene.removeAllActions()
         gameScene.removeAllChildren()
         
