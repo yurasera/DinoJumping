@@ -76,24 +76,16 @@ struct MainView: View {
                                 Button {
                                     gameScene.togglePause()
                                 } label: {
-                                    Image(
-                                        systemName: gameState == .paused
-                                            ? "play.fill"
-                                            : "pause.fill"
-                                    )
-                                    .font(.headline.bold())
-                                    .foregroundStyle(.white)
-                                    .frame(width: 44, height: 44)
-                                    .background(
-                                        Color.black.opacity(0.5),
-                                        in: Circle()
-                                    )
-                                    .overlay {
-                                        Circle()
-                                            .stroke(
-                                                .white.opacity(0.55),
-                                                lineWidth: 1
-                                            )
+                                    if (gameState == .paused){
+                                        Image("Play")
+                                            .resizable()
+                                            .scaledToFit()
+                                            .frame(width: 30)
+                                    } else{
+                                        Image("Pause")
+                                            .resizable()
+                                            .scaledToFit()
+                                            .frame(width: 30)
                                     }
                                 }
                                 .buttonStyle(.plain)
@@ -128,14 +120,10 @@ struct MainView: View {
                                     Button {
                                         gameScene.roll()
                                     } label: {
-                                        Image(systemName: "arrow.down")
-                                            .font(.title3.bold())
-                                            .foregroundStyle(.white)
-                                            .frame(width: 58, height: 58)
-                                            .background(.blue, in: Circle())
-                                            .overlay {
-                                                Circle().stroke(.white.opacity(0.7), lineWidth: 2)
-                                            }
+                                        Image("Roll")
+                                            .resizable()
+                                            .scaledToFit()
+                                            .frame(width: 58)
                                     }
                                 }
 
@@ -143,14 +131,10 @@ struct MainView: View {
                                 Button {
                                     gameScene.jump()
                                 } label: {
-                                    Image(systemName: "arrow.up")
-                                        .font(.largeTitle.bold())
-                                        .foregroundStyle(.white)
-                                        .frame(width: 80, height: 80)
-                                        .background(.orange, in: Circle())
-                                        .overlay {
-                                            Circle().stroke(.white.opacity(0.8), lineWidth: 3)
-                                        }
+                                    Image("Jump")
+                                        .resizable()
+                                        .scaledToFit()
+                                        .frame(width: 80)
                                 }
                             }
                             .padding(.trailing, 40)
