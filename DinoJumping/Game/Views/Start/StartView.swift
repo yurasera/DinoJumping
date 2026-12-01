@@ -122,9 +122,9 @@ struct StartView: View {
         }
     }
 
-    private func playBackgroundMusic() {
+    func playBackgroundMusic() {
         guard let url = Bundle.main.url(
-            forResource: "jurassic01",
+            forResource: "Jurassic01",
             withExtension: "mp3"
         ) else { return }
 
