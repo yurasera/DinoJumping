@@ -58,6 +58,66 @@ extension GameScene {
         )
     }
 
+    // MARK: - Roll
+
+    func roll() {
+        guard gameState == .playing,
+              player.action(forKey: "roll") == nil else {
+            return
+        }
+
+        let originalYScale = player.yScale
+        let rollAnimation = SKAction.group([
+            .scaleY(to: originalYScale * 0.55, duration: 0.12),
+            .rotate(byAngle: .pi * 2, duration: 0.36)
+        ])
+        let restore = SKAction.group([
+            .scaleY(to: originalYScale, duration: 0.12),
+            .rotate(byAngle: -.pi * 2, duration: 0.12)
+        ])
+
+        player.run(
+            .sequence([
+                rollAnimation,
+                .wait(forDuration: 0.12),
+                restore
+            ]),
+            withKey: "roll"
+        )
+    }
+
+    // MARK: - Attack
+
+    func attack() {
+        guard gameState == .playing else { return }
+
+        let slash = SKShapeNode(
+            rectOf: CGSize(width: 42, height: 6),
+            cornerRadius: 3
+        )
+        slash.name = "attackEffect"
+        slash.fillColor = .white
+        slash.strokeColor = .clear
+        slash.alpha = 0.9
+        slash.zRotation = -.pi / 5
+        slash.position = CGPoint(
+            x: player.position.x + 38,
+            y: player.position.y + 10
+        )
+        slash.zPosition = player.zPosition + 1
+        addChild(slash)
+
+        slash.run(
+            .sequence([
+                .group([
+                    .moveBy(x: 42, y: 0, duration: 0.14),
+                    .fadeOut(withDuration: 0.14)
+                ]),
+                .removeFromParent()
+            ])
+        )
+    }
+
     // MARK: - Collision Begins
 
     func didBegin(_ contact: SKPhysicsContact) {

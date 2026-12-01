@@ -76,9 +76,54 @@ struct MainView: View {
                         Spacer()
 
                         if gameState == .playing {
-                            JumpButton {
-                                gameScene.jump()
+                            HStack(alignment: .bottom, spacing: 16) {
+
+                                // Roll dan Attack
+                                VStack(spacing: 14) {
+                                    Button {
+                                        gameScene.attack()
+                                    } label: {
+                                        Image(systemName: "burst.fill")
+                                            .font(.title3.bold())
+                                            .foregroundStyle(.white)
+                                            .frame(width: 58, height: 58)
+                                            .background(.red, in: Circle())
+                                            .overlay {
+                                                Circle().stroke(.white.opacity(0.7), lineWidth: 2)
+                                            }
+                                    }
+
+                                    Button {
+                                        gameScene.roll()
+                                    } label: {
+                                        Image(systemName: "arrow.down")
+                                            .font(.title3.bold())
+                                            .foregroundStyle(.white)
+                                            .frame(width: 58, height: 58)
+                                            .background(.blue, in: Circle())
+                                            .overlay {
+                                                Circle().stroke(.white.opacity(0.7), lineWidth: 2)
+                                            }
+                                    }
+                                }
+
+                                // Jump
+                                Button {
+                                    gameScene.jump()
+                                } label: {
+                                    Image(systemName: "arrow.up")
+                                        .font(.largeTitle.bold())
+                                        .foregroundStyle(.white)
+                                        .frame(width: 100, height: 100)
+                                        .background(.orange, in: Circle())
+                                        .overlay {
+                                            Circle().stroke(.white.opacity(0.8), lineWidth: 3)
+                                        }
+                                }
                             }
+                            .padding(.trailing, 40)
+                            .padding(.bottom, 40)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
                         }
                     }
                     .padding(24)
@@ -101,6 +146,31 @@ struct MainView: View {
         }
     }
     
+    private func gameplayButton(
+        title: String,
+        systemImage: String,
+        color: Color,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            Label(title, systemImage: systemImage)
+                .font(.caption.bold())
+                .foregroundStyle(.white)
+                .frame(width: 88, height: 42)
+                .background(
+                    color.opacity(0.78),
+                    in: Capsule()
+                )
+                .overlay {
+                    Capsule()
+                        .stroke(.white.opacity(0.45), lineWidth: 1)
+                }
+                .shadow(color: .black.opacity(0.22), radius: 6, y: 3)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(title)
+    }
+
     private func backToStart() {
         gameScene.removeAllActions()
         gameScene.removeAllChildren()
