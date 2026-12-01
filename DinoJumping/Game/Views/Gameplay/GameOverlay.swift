@@ -20,12 +20,8 @@ struct GameOverlay: View {
 
             VStack(spacing: 18) {
                 Text("GAME OVER")
-                    .font(.largeTitle)
+                    .font(.title)
                     .fontWeight(.black)
-
-                Rectangle()
-                    .fill(.white.opacity(0.6))
-                    .frame(height: 2)
 
                 VStack(spacing: 8) {
                     Text("Score")
@@ -67,15 +63,11 @@ struct GameOverlay: View {
             .foregroundStyle(.white)
             .padding(28)
             .frame(maxWidth: 300)
-            .background(
-                Color.black.opacity(0.85)
-            )
-            .clipShape(RoundedRectangle(cornerRadius: 16))
-            .overlay {
-                RoundedRectangle(cornerRadius: 16)
-                    .strokeBorder(.white, lineWidth: 3)
+            .background {
+                Image("GameOver")
+                    .resizable()
+                    .scaledToFill()
             }
-            .shadow(color: .black.opacity(0.5), radius: 15, y: 5)
         }
     }
 }
