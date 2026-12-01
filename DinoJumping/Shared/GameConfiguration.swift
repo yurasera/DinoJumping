@@ -6,8 +6,9 @@ struct GameConfiguration {
         let spawnDelayRange: ClosedRange<TimeInterval> = 0.9...1.8
         let spawnDelayIncreaseAtScore = 100
         let meteorSpawnChance: Double = 0.5
-        let meteorMinimumScore = 200
-        let meteorYRange: ClosedRange<CGFloat> = 170...220
+        let meteorMinimumScore = 20
+        // Meteor terbang rendah, dekat area kepala pemain.
+        let meteorYRange: ClosedRange<CGFloat> = 125...155
         let groundObstacleY: CGFloat = 94
         let travelDuration: TimeInterval = 3
     }

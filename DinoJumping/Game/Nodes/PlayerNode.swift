@@ -13,8 +13,8 @@ final class PlayerNode: SKSpriteNode {
         anchorPoint = CGPoint(x: 0.5, y: 0.5)
 
         physicsBody = SKPhysicsBody(
-            rectangleOf: CGSize(width: 48, height: 56),
-            center: CGPoint(x: 0, y: 6)
+            rectangleOf: CGSize(width: 40, height: 46),
+            center: CGPoint(x: 0, y: 0)
         )
         physicsBody?.isDynamic = true
         physicsBody?.affectedByGravity = true

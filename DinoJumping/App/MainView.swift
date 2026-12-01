@@ -114,18 +114,18 @@ struct MainView: View {
 
                                 // Roll dan Attack
                                 VStack(spacing: 14) {
-                                    Button {
-                                        gameScene.attack()
-                                    } label: {
-                                        Image(systemName: "burst.fill")
-                                            .font(.title3.bold())
-                                            .foregroundStyle(.white)
-                                            .frame(width: 58, height: 58)
-                                            .background(.red, in: Circle())
-                                            .overlay {
-                                                Circle().stroke(.white.opacity(0.7), lineWidth: 2)
-                                            }
-                                    }
+//                                    Button {
+//                                        gameScene.attack()
+//                                    } label: {
+//                                        Image(systemName: "burst.fill")
+//                                            .font(.title3.bold())
+//                                            .foregroundStyle(.white)
+//                                            .frame(width: 58, height: 58)
+//                                            .background(.red, in: Circle())
+//                                            .overlay {
+//                                                Circle().stroke(.white.opacity(0.7), lineWidth: 2)
+//                                            }
+//                                    }
 
                                     Button {
                                         gameScene.roll()

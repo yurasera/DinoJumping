@@ -67,6 +67,7 @@ extension GameScene {
         }
 
         let originalYScale = player.yScale
+        setMeteorCollisionsEnabled(false)
         player.startRollingAnimation()
 
         let rollAnimation = SKAction.scaleY(
@@ -80,8 +81,9 @@ extension GameScene {
         let resumeRunning = SKAction.run { [weak self] in
             guard let self else { return }
 
-            player.startRunningAnimation(
-                speedMultiplier: gameSpeedMultiplier
+            self.setMeteorCollisionsEnabled(true)
+            self.player.startRunningAnimation(
+                speedMultiplier: self.gameSpeedMultiplier
             )
         }
 
@@ -147,6 +149,12 @@ extension GameScene {
         }
     }
 
+    private func setMeteorCollisionsEnabled(_ enabled: Bool) {
+        enumerateChildNodes(withName: "obstacle") { node, _ in
+            (node as? MeteorNode)?.setCollisionEnabled(enabled)
+        }
+    }
+
     // MARK: - Collision Begins
 
     func didBegin(_ contact: SKPhysicsContact) {
@@ -161,6 +169,14 @@ extension GameScene {
         }
 
         if names.contains("obstacle") {
+            let isMeteor = contact.bodyA.node is MeteorNode
+                || contact.bodyB.node is MeteorNode
+
+            if isMeteor,
+               player.action(forKey: "roll") != nil {
+                return
+            }
+
             showGameOver()
         }
     }

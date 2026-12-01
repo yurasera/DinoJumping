@@ -30,12 +30,21 @@ final class MeteorNode: SKNode {
             withKey: "meteorAnimation"
         )
 
-        physicsBody = SKPhysicsBody(circleOfRadius: meteorSize.width * 0.36)
+        physicsBody = SKPhysicsBody(circleOfRadius: meteorSize.width * 0.25)
         physicsBody?.isDynamic = false
         physicsBody?.categoryBitMask = PhysicsCategory.obstacle
         physicsBody?.collisionBitMask = PhysicsCategory.player
         physicsBody?.contactTestBitMask = PhysicsCategory.player
 
+    }
+
+    func setCollisionEnabled(_ enabled: Bool) {
+        physicsBody?.collisionBitMask = enabled
+            ? PhysicsCategory.player
+            : 0
+        physicsBody?.contactTestBitMask = enabled
+            ? PhysicsCategory.player
+            : 0
     }
 
     required init?(coder aDecoder: NSCoder) {
