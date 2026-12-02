@@ -195,7 +195,7 @@ extension GameScene {
     // MARK: - Mountain
 
     func addMountain() {
-        let mountain = SKSpriteNode(imageNamed: "Mountain")
+        let mountain = SKSpriteNode(imageNamed: "Mountain2")
         mountain.size = CGSize(
             width: size.width * 2,
             height: size.height * 0.85

@@ -8,6 +8,7 @@
 
 import Foundation
 import SpriteKit
+import UIKit
 
 extension GameScene {
 
@@ -216,6 +217,8 @@ extension GameScene {
     func showGameOver() {
         guard gameState == .playing else { return }
 
+        gameOverHaptic()
+        
         let gameOverSound = SKAction.playSoundFileNamed(
             "GameOver.mp3",
             waitForCompletion: false
@@ -246,5 +249,22 @@ extension GameScene {
 
         player.physicsBody?.isDynamic = false
         player.physicsBody?.velocity = .zero
+    }
+    
+    // MARK: - Game Over Haptic
+
+    func gameOverHaptic() {
+        let generator = UINotificationFeedbackGenerator()
+        generator.prepare()
+
+        generator.notificationOccurred(.error)
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+            generator.notificationOccurred(.error)
+        }
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+            generator.notificationOccurred(.error)
+        }
     }
 }
