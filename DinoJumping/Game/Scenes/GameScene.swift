@@ -7,7 +7,7 @@ final class GameScene: SKScene, SKPhysicsContactDelegate {
     var ground: GroundNode?
     var sun: SKShapeNode?
     var moon: SKShapeNode?
-    var mountain: SKSpriteNode?
+    var mountains: [SKSpriteNode] = []
     var clouds: [CloudNode] = []
 
     // MARK: - Game State

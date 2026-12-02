@@ -35,9 +35,7 @@ extension GameScene {
 
         score = updatedScore
 
-        if score >= configuration.mountainAppearanceScore,
-           mountain?.isHidden == true {
-            mountain?.isHidden = false
+        if score >= configuration.mountainAppearanceScore {
             showMountain()
         }
 
