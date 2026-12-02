@@ -67,6 +67,7 @@ final class GameScene: SKScene, SKPhysicsContactDelegate {
         addMoon()
         addSun()
         addMountain()
+        startMountainSpawn()
         addClouds()
         addGround()
         addPlayer()

@@ -201,26 +201,33 @@ extension GameScene {
             "Mountain3"
         ]
 
-        mountains = (0..<3).map { index in
-            let mountain = SKSpriteNode(
-                imageNamed: mountainImages.randomElement() ?? "Mountain"
-            )
-            let width = CGFloat.random(in: size.width * 0.45...size.width * 0.70)
+        let mountainCount = Int.random(in: 2...3)
 
-            mountain.size = CGSize(
-                width: width,
-                height: CGFloat.random(in: size.height * 0.45...size.height * 0.65)
+        for index in 0..<mountainCount {
+            let randomMountain = mountainImages.randomElement() ?? "Mountain"
+
+            let mountain = SKSpriteNode(imageNamed: randomMountain)
+
+            let width = CGFloat.random(
+                in: size.width * 0.35...size.width * 0.70
             )
+
+            let height = CGFloat.random(
+                in: size.height * 0.35...size.height * 0.65
+            )
+
+            mountain.size = CGSize(width: width, height: height)
+
             mountain.position = CGPoint(
-                x: size.width * (2.0 + CGFloat(index) * 0.16),
-                y: size.height * CGFloat.random(in: 0.18...0.26)
+                x: size.width + CGFloat(index) * size.width * 0.35,
+                y: size.height * CGFloat.random(in: 0.08...0.36)
             )
+
             mountain.zPosition = -2
             mountain.alpha = CGFloat.random(in: 0.72...0.90)
-            mountain.isHidden = true
 
             addChild(mountain)
-            return mountain
+            mountains.append(mountain)
         }
     }
 
@@ -279,51 +286,56 @@ extension GameScene {
     }
 
     func showMountain() {
-        guard !mountains.isEmpty,
-              mountains.allSatisfy({ $0.isHidden }) else { return }
+        addMountain()
 
-        mountains.enumerated().forEach { index, mountain in
-            mountain.isHidden = false
-            mountain.removeAction(forKey: "scrollMountain")
-            mountain.position = CGPoint(
-                x: size.width * (2.0 + CGFloat(index) * 0.16),
-                y: size.height * CGFloat.random(in: 0.18...0.26)
-            )
-            mountain.run(
-                .sequence([
-                    .moveTo(
-                        x: size.width * (1.0 + CGFloat(index) * 0.16),
-                        duration: 3
-                    ),
-                    .run { [weak self] in
-                        guard index == 0 else { return }
-                        self?.startMountainMovement()
-                    }
-                ]),
-                withKey: "enterMountain"
-            )
-        }
-    }
-
-    func startMountainMovement() {
-        guard mountains.contains(where: { !$0.isHidden }) else { return }
+        let newMountains = Array(mountains.suffix(3))
 
         let obstacleSpeed = (size.width + 100) / 3
         let mountainSpeed = obstacleSpeed * gameSpeedMultiplier * 0.08
-        let mountainMove = SKAction.moveBy(
-            x: -size.width,
-            y: 0,
-            duration: TimeInterval(size.width / mountainSpeed)
-        )
-        let mountainWrap = SKAction.moveBy(x: size.width, y: 0, duration: 0)
 
-        mountains.forEach { mountain in
-            mountain.removeAction(forKey: "scrollMountain")
+        for mountain in newMountains {
+            let distance = mountain.position.x + mountain.size.width / 2
+
+            let move = SKAction.moveBy(
+                x: -distance,
+                y: 0,
+                duration: TimeInterval(distance / mountainSpeed)
+            )
+
+            let remove = SKAction.run { [weak self, weak mountain] in
+                guard let self, let mountain else { return }
+
+                self.mountains.removeAll { $0 === mountain }
+                mountain.removeFromParent()
+            }
+
             mountain.run(
-                .repeatForever(.sequence([mountainMove, mountainWrap])),
+                .sequence([move, remove]),
                 withKey: "scrollMountain"
             )
         }
+    }
+    
+    func startMountainSpawn() {
+        removeAction(forKey: "mountainSpawn")
+
+        let spawn = SKAction.run { [weak self] in
+            guard let self,
+                  self.gameState == .playing else { return }
+
+            self.showMountain()
+
+            let nextSpawn = SKAction.sequence([
+                .wait(forDuration: Double.random(in: 120...140)),
+                .run { [weak self] in
+                    self?.startMountainSpawn()
+                }
+            ])
+
+            self.run(nextSpawn, withKey: "mountainSpawn")
+        }
+
+        run(spawn, withKey: "mountainSpawn")
     }
 
     func resetGround() {
@@ -332,12 +344,15 @@ extension GameScene {
         ground?.resetScrolling()
         ground?.speed = 1
 
+        removeAction(forKey: "mountainSpawn")
+
         mountains.forEach { mountain in
-            mountain.removeAction(forKey: "scrollMountain")
-            mountain.removeAction(forKey: "enterMountain")
-            mountain.isHidden = true
+            mountain.removeAllActions()
+            mountain.removeFromParent()
         }
 
+        mountains.removeAll()
+        
         clouds.forEach {
             $0.resetScrolling()
             $0.speed = 1
