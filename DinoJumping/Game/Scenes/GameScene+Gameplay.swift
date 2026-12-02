@@ -196,6 +196,7 @@ extension GameScene {
         )
 
         startGroundMovement()
+        startMountainSpawn()
         addObstacle()
     }
 

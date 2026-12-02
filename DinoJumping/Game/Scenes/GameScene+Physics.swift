@@ -233,6 +233,7 @@ extension GameScene {
 
         removeAction(forKey: "spawnObstacle")
         removeAction(forKey: "restoreGroundGap")
+        removeAction(forKey: "mountainSpawn")
 
         ground?.stopScrolling()
         clouds.forEach {

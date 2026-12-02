@@ -195,32 +195,28 @@ extension GameScene {
     // MARK: - Mountain
 
     func addMountain() {
-        let mountainImages = [
-            "Mountain",
-            "Mountain2",
-            "Mountain3"
-        ]
+        let mountainImages = ["Mountain", "Mountain2", "Mountain3"]
+        let remainingSlots = configuration.mountains.maximumActiveMountains
+            - mountains.count
+        guard remainingSlots > 0 else { return }
 
-        let mountainCount = Int.random(in: 2...3)
+        let mountainCount = min(
+            Int.random(in: 2...3),
+            remainingSlots
+        )
 
         for index in 0..<mountainCount {
             let randomMountain = mountainImages.randomElement() ?? "Mountain"
-
             let mountain = SKSpriteNode(imageNamed: randomMountain)
 
-            let width = CGFloat.random(
-                in: size.width * 0.35...size.width * 0.70
-            )
-
-            let height = CGFloat.random(
-                in: size.height * 0.35...size.height * 0.65
-            )
+            let width = CGFloat.random(in: size.width * 0.35...size.width * 0.70)
+            let height = CGFloat.random(in: size.height * 0.35...size.height * 0.65)
 
             mountain.size = CGSize(width: width, height: height)
-
             mountain.position = CGPoint(
-                x: size.width + CGFloat(index) * size.width * 0.35,
-                y: size.height * CGFloat.random(in: 0.08...0.36)
+                x: size.width + mountain.size.width / 2
+                    + CGFloat(index) * size.width * 0.16,
+                y: size.height * CGFloat.random(in: 0.18...0.26)
             )
 
             mountain.zPosition = -2
@@ -286,16 +282,17 @@ extension GameScene {
     }
 
     func showMountain() {
+        let existingMountainCount = mountains.count
         addMountain()
 
-        let newMountains = Array(mountains.suffix(3))
+        let newMountains = Array(mountains.dropFirst(existingMountainCount))
+        guard !newMountains.isEmpty else { return }
 
         let obstacleSpeed = (size.width + 100) / 3
         let mountainSpeed = obstacleSpeed * gameSpeedMultiplier * 0.08
 
         for mountain in newMountains {
             let distance = mountain.position.x + mountain.size.width / 2
-
             let move = SKAction.moveBy(
                 x: -distance,
                 y: 0,
@@ -319,21 +316,19 @@ extension GameScene {
     func startMountainSpawn() {
         removeAction(forKey: "mountainSpawn")
 
-        let spawn = SKAction.run { [weak self] in
-            guard let self,
-                  self.gameState == .playing else { return }
+        let delay = Double.random(
+            in: configuration.mountains.spawnDelayRange
+        )
 
-            self.showMountain()
+        let spawn = SKAction.sequence([
+            .wait(forDuration: delay),
+            .run { [weak self] in
+                guard let self, self.gameState == .playing else { return }
 
-            let nextSpawn = SKAction.sequence([
-                .wait(forDuration: Double.random(in: 120...140)),
-                .run { [weak self] in
-                    self?.startMountainSpawn()
-                }
-            ])
-
-            self.run(nextSpawn, withKey: "mountainSpawn")
-        }
+                self.showMountain()
+                self.startMountainSpawn()
+            }
+        ])
 
         run(spawn, withKey: "mountainSpawn")
     }

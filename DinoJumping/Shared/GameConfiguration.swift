@@ -27,8 +27,14 @@ struct GameConfiguration {
         let increasedMultiplier: CGFloat = 1.25
     }
 
+    struct MountainSettings {
+        let spawnDelayRange: ClosedRange<TimeInterval> = 30...45
+        let maximumActiveMountains = 5
+    }
+
     let obstacles = ObstacleSettings()
     let groundGaps = GroundGapSettings()
     let speed = SpeedSettings()
+    let mountains = MountainSettings()
     let mountainAppearanceScore = 10
 }
