@@ -195,15 +195,26 @@ extension GameScene {
     // MARK: - Mountain
 
     func addMountain() {
-        let mountain = SKSpriteNode(imageNamed: "Mountain2")
+        let mountainImages = [
+            "Mountain",
+            "Mountain2",
+            "Mountain3"
+        ]
+
+        let randomMountain = mountainImages.randomElement() ?? "Mountain"
+
+        let mountain = SKSpriteNode(imageNamed: randomMountain)
+
         mountain.size = CGSize(
-            width: size.width * 2,
-            height: size.height * 0.85
+            width: size.width * 0.6,
+            height: size.height * 0.6
         )
+
         mountain.position = CGPoint(
             x: size.width,
-            y: size.height * 0.20
+            y: size.height * 0.70
         )
+
         mountain.zPosition = -2
         mountain.alpha = 0.85
         mountain.isHidden = true
