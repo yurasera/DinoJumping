@@ -205,6 +205,7 @@ extension GameScene {
             remainingSlots
         )
 
+        var previousMountainWidth: CGFloat = 0
         for index in 0..<mountainCount {
             let randomMountain = mountainImages.randomElement() ?? "Mountain"
             let mountain = SKSpriteNode(imageNamed: randomMountain)
@@ -213,9 +214,20 @@ extension GameScene {
             let height = CGFloat.random(in: size.height * 0.35...size.height * 0.65)
 
             mountain.size = CGSize(width: width, height: height)
+            
+            let spacing: CGFloat = size.width * 0.25
+
+            let xPosition: CGFloat
+
+            if index == 0 {
+                xPosition = size.width + width / 2
+            } else {
+                xPosition = size.width + previousMountainWidth / 2
+                    + spacing + width / 2
+            }
+            
             mountain.position = CGPoint(
-                x: size.width + mountain.size.width / 2
-                    + CGFloat(index) * size.width * 0.16,
+                x: xPosition,
                 y: size.height * CGFloat.random(in: 0.18...0.26)
             )
 
@@ -224,6 +236,7 @@ extension GameScene {
 
             addChild(mountain)
             mountains.append(mountain)
+            previousMountainWidth = width
         }
     }
 
